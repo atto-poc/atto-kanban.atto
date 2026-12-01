@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Board actor, column/order index, task store, sync adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use stable card IDs and explicit moves with version checks; deterministic ordering and concurrent move policy; separate presence and durable board updates.
+
+### Executable acceptance workload
+Two users move same card across columns, replay duplicate operations and restart; verify no duplicate card.
+
+### Formal obligations
+Exactly one column per live card, deterministic ordering and idempotent apply. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Move p99, fanout and board memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
